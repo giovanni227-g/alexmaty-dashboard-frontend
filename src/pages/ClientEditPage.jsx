@@ -1,0 +1,49 @@
+import { useState, useEffect } from 'react'
+import { useNavigate, useParams } from 'react-router'
+
+function ClientEditPage() {
+  const { id } = useParams()
+  const [name, setName] = useState('')
+  const [surname, setSurname] = useState('')
+  useEffect(() => {
+    fetch(`http://localhost:3000/api/clients/${id}`)
+      .then((res) => res.json())
+      .then((data) => {
+        setName(data.name)
+        setSurname(data.surname)
+      })
+  }, [id])
+  const [error, setError] = useState(null)
+  const navigate = useNavigate()
+  function handleSubmit(e) {
+    e.preventDefault()
+    fetch(`http://localhost:3000/api/clients/${id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, surname })
+    })
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error('Errore nella richiesta')
+        }
+        navigate(`/clienti/${id}`)
+      })
+      .catch(() => {
+        setError('Impossibile salvare le modifiche')
+      })
+  }
+
+  return (
+    <div>
+      <h1 className="text-3xl font-bold">Modifica cliente</h1>
+      <form onSubmit={handleSubmit}>
+        <input type="text" value={name} onChange={(e) => setName(e.target.value)} />
+        <input type="text" value={surname} onChange={(e) => setSurname(e.target.value)} />
+        <button type="submit">Salva</button>
+        {error && <p className="text-red-600">{error}</p>}
+      </form>
+    </div>
+  )
+}
+
+export default ClientEditPage

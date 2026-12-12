@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { useParams } from 'react-router'
+import { useParams, useNavigate, Link } from 'react-router'
 
 function ClientDetailPage() {
   const { id } = useParams()
@@ -31,9 +31,26 @@ function ClientDetailPage() {
         setLoading(false)
       })
   }, [id])
+  const navigate = useNavigate()
+  function handleDelete() {
+    fetch(`http://localhost:3000/api/clients/${id}`, {
+      method: 'DELETE'
+    })
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error('Errore nella richiesta')
+        }
+        navigate('/clienti') //Reindirizza l'utente alla pagina dei clienti
+      })
+      .catch(() => {
+        setError('Impossibile eliminare il cliente')
+      })
+  }
   return (
     <div>
       <h1 className="text-3xl font-bold">Scheda Cliente {id}</h1>
+      <button onClick={handleDelete}>Elimina</button>
+      <Link to={`/clienti/${id}/modifica`}>Modifica</Link>
       {loading && <p className="text-blue-600">Caricamento in corso...</p>}
       {error && <p className="text-red-600">{error}</p>}
       {client && (
