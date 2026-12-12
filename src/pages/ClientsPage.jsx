@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-
+import { Link } from 'react-router'
 function ClientsPage() {
   const [clients, setClients] = useState([])
   const [error, setError] = useState(null)
@@ -25,6 +25,7 @@ function ClientsPage() {
   return (
     <div>
       <h1 className="text-3xl font-bold">Clienti</h1>
+      <Link to="/clienti/nuovo">Nuovo cliente</Link>
       {error && <p className="text-red-600">{error}</p>}
       {loading && <p className="text-blue-600">Caricamento in corso...</p>}
       <ul>
