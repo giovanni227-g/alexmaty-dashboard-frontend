@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react'
 import { useNavigate, useParams } from 'react-router'
+import { useAuth0 } from '@auth0/auth0-react'
 
 function ClientEditPage() {
   const { id } = useParams()
   const [name, setName] = useState('')
   const [surname, setSurname] = useState('')
+  const { getAccessTokenSilently } = useAuth0()
   useEffect(() => {
     fetch(`http://localhost:3000/api/clients/${id}`)
       .then((res) => res.json())
@@ -17,11 +19,14 @@ function ClientEditPage() {
   const navigate = useNavigate()
   function handleSubmit(e) {
     e.preventDefault()
-    fetch(`http://localhost:3000/api/clients/${id}`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, surname })
-    })
+    getAccessTokenSilently()
+      .then((token) =>
+        fetch(`http://localhost:3000/api/clients/${id}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          body: JSON.stringify({ name, surname })
+        })
+      )
       .then((res) => {
         if (!res.ok) {
           throw new Error('Errore nella richiesta')

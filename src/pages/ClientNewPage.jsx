@@ -1,18 +1,26 @@
 import { useState } from 'react'
 import { toast } from 'react-toastify'
+import { useAuth0 } from '@auth0/auth0-react'
 
 function ClientNewPage() {
   const [name, setName] = useState('')
   const [surname, setSurname] = useState('')
   const [error, setError] = useState(null)
+  const { getAccessTokenSilently } = useAuth0()
 
   function handleSubmit(e) {
     e.preventDefault()
-    fetch('http://localhost:3000/api/clients', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, surname }) //il body è testo, loggetto va convertito in json
-    })
+    getAccessTokenSilently() // chiede il token ad Auth0 come promessa
+      .then((token) =>
+        fetch('http://localhost:3000/api/clients', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}` // checkJwt
+          },
+          body: JSON.stringify({ name, surname })
+        })
+      )
       .then((res) => {
         if (!res.ok) {
           throw new Error('Errore nella richiesta')

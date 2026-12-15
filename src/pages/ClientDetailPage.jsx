@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react'
 import { useParams, useNavigate, Link } from 'react-router'
+import { useAuth0 } from '@auth0/auth0-react'
 
 function ClientDetailPage() {
   const { id } = useParams()
   const [client, setClient] = useState(null)
   const [error, setError] = useState(null)
   const [loading, setLoading] = useState(true)
+  const { getAccessTokenSilently } = useAuth0()
   useEffect(() => {
     fetch(`http://localhost:3000/api/clients/${id}`)
       .then((res) => {
@@ -33,9 +35,13 @@ function ClientDetailPage() {
   }, [id])
   const navigate = useNavigate()
   function handleDelete() {
-    fetch(`http://localhost:3000/api/clients/${id}`, {
-      method: 'DELETE'
-    })
+    getAccessTokenSilently()
+      .then((token) =>
+        fetch(`http://localhost:3000/api/clients/${id}`, {
+          method: 'DELETE',
+          headers: { Authorization: `Bearer ${token}` }
+        })
+      )
       .then((res) => {
         if (!res.ok) {
           throw new Error('Errore nella richiesta')
