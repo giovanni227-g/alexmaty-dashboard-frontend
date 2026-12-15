@@ -1,19 +1,49 @@
-# React + Vite
+# Alex & Maty Dashboard: frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+La dashboard interna del salone Alex & Maty, a Napoli. È il progetto finale del master Boolean: serve al salone per tenere la scheda di ogni cliente e, più avanti, il magazzino dei prodotti.
 
-Currently, two official plugins are available:
+Il backend è in [alexmaty-dashboard-backend](https://github.com/giovanni227-g/alexmaty-dashboard-backend).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Cosa fa oggi
 
-## React Compiler
+- **Clienti:** lista, scheda del singolo cliente, creazione, modifica ed eliminazione.
+- **Login con Auth0**, dal pulsante nell'header. Leggere i clienti è libero. Creare, modificare ed eliminare richiede il login: il frontend chiede il token ad Auth0 e lo manda al backend, che controlla che sia il titolare.
+- **Notifiche** dopo ogni salvataggio o eliminazione (React Toastify).
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+Dashboard e magazzino per ora sono solo pagine vuote: li sto costruendo.
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+## Stack
 
-## Expanding the ESLint configuration
+React 19, Vite, Tailwind CSS 4, React Router, Auth0 (`@auth0/auth0-react`), React Toastify.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Pagine
+
+| Percorso | Pagina |
+|---|---|
+| `/` | Dashboard |
+| `/clienti` | Lista clienti |
+| `/clienti/nuovo` | Nuovo cliente |
+| `/clienti/:id` | Scheda cliente, con il pulsante elimina |
+| `/clienti/:id/modifica` | Modifica cliente |
+| `/magazzino` | Magazzino |
+
+## Avvio
+
+Serve il backend acceso su `http://localhost:3000`.
+
+Crea `.env.local` con i dati della tua applicazione Auth0:
+
+```env
+VITE_AUTH_DOMAIN=il-tuo-tenant.eu.auth0.com
+VITE_AUTH_CLIENT_ID=...
+VITE_AUTH0_AUDIENCE=...
+```
+
+L'audience deve essere la stessa configurata nel backend. Poi:
+
+```bash
+pnpm install
+pnpm run dev
+```
+
+L'app parte su `http://localhost:5173`.
