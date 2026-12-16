@@ -7,7 +7,10 @@ import ClientNewPage from './pages/ClientNewPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import MainLayout from './layouts/MainLayout.jsx'
 import ClientEditPage from './pages/ClientEditPage.jsx'
-
+import { withAuthenticationRequired } from '@auth0/auth0-react'
+// l'URL si può scrivere a mano, quindi da sloggato reindirizza al login
+const ProtectedClientNewPage = withAuthenticationRequired(ClientNewPage)
+const ProtectedClientEditPage = withAuthenticationRequired(ClientEditPage)
 function App() {
   return (
     <BrowserRouter>
@@ -17,8 +20,8 @@ function App() {
           <Route path="magazzino" element={<InventoryPage />} />
           <Route path="clienti" element={<ClientsPage />} />
           <Route path="clienti/:id" element={<ClientDetailPage />} />
-          <Route path="clienti/nuovo" element={<ClientNewPage />} />
-          <Route path="clienti/:id/modifica" element={<ClientEditPage />} />
+          <Route path="clienti/nuovo" element={<ProtectedClientNewPage />} />
+          <Route path="clienti/:id/modifica" element={<ProtectedClientEditPage />} />
 
           <Route path="*" element={<NotFoundPage />} />
         </Route>
