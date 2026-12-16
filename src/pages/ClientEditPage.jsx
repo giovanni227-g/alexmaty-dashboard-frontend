@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useNavigate, useParams } from 'react-router'
+import { toast } from 'react-toastify'
 import { useAuth0 } from '@auth0/auth0-react'
 
 function ClientEditPage() {
@@ -31,10 +32,12 @@ function ClientEditPage() {
         if (!res.ok) {
           throw new Error('Errore nella richiesta')
         }
+        toast.success('Modifiche Salvate')
         navigate(`/clienti/${id}`)
       })
       .catch(() => {
         setError('Impossibile salvare le modifiche')
+        toast.error('Impossibile salvare il modifiche')
       })
   }
 

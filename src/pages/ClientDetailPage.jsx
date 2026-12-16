@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useParams, useNavigate, Link } from 'react-router'
 import { useAuth0 } from '@auth0/auth0-react'
+import { toast } from 'react-toastify'
 
 function ClientDetailPage() {
   const { id } = useParams()
@@ -46,17 +47,19 @@ function ClientDetailPage() {
         if (!res.ok) {
           throw new Error('Errore nella richiesta')
         }
+        toast.success('Cliente Eliminato')
         navigate('/clienti') //Reindirizza l'utente alla pagina dei clienti
       })
       .catch(() => {
         setError('Impossibile eliminare il cliente')
+        toast.error('Impossibile eliminare il cliente')
       })
   }
   return (
     <div>
       <h1 className="text-3xl font-bold">Scheda Cliente {id}</h1>
       {/* Nasconde le opzioni Elimina e Modifica a chi non è loggato */}
-      {isAuthenticated && ( 
+      {isAuthenticated && (
         <>
           <button onClick={handleDelete}>Elimina</button>
           <Link to={`/clienti/${id}/modifica`}>Modifica</Link>
