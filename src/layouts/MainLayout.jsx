@@ -10,6 +10,8 @@ function MainLayout() {
       <Header />
       <main>
         <Outlet />
+        {/* Posizionato qui per mostrare le notifiche in tutte le pagine che
+        utilizzano MainLayout */}
         <ToastContainer />
       </main>
       <Footer />
