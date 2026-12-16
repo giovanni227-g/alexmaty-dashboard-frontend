@@ -7,7 +7,7 @@ function ClientDetailPage() {
   const [client, setClient] = useState(null)
   const [error, setError] = useState(null)
   const [loading, setLoading] = useState(true)
-  const { getAccessTokenSilently } = useAuth0()
+  const { getAccessTokenSilently, isAuthenticated } = useAuth0()
   useEffect(() => {
     fetch(`http://localhost:3000/api/clients/${id}`)
       .then((res) => {
@@ -55,8 +55,13 @@ function ClientDetailPage() {
   return (
     <div>
       <h1 className="text-3xl font-bold">Scheda Cliente {id}</h1>
-      <button onClick={handleDelete}>Elimina</button>
-      <Link to={`/clienti/${id}/modifica`}>Modifica</Link>
+      {/* Nasconde le opzioni Elimina e Modifica a chi non è loggato */}
+      {isAuthenticated && ( 
+        <>
+          <button onClick={handleDelete}>Elimina</button>
+          <Link to={`/clienti/${id}/modifica`}>Modifica</Link>
+        </>
+      )}
       {loading && <p className="text-blue-600">Caricamento in corso...</p>}
       {error && <p className="text-red-600">{error}</p>}
       {client && (
